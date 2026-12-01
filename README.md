@@ -4,7 +4,7 @@
 
 **Dear Stranger**는 차마 꺼내지 못한 말을 적어 다시 만나지 않을 한 사람에게 보내고, 누군가의 엽서를 받아 단 한 번 답하는 작은 웹 프로젝트입니다. 채팅도, 사진도, 팔로우도 없습니다. 대신 하루의 끝에 돌아오는 사람을 위해 **오늘 밤의 봉인된 한 문장**과 **달빛 출석 기록**이 있습니다.
 
-- 배포 주소(예정): <https://monpick.github.io/dear-stranger/>
+- 배포 주소: <https://monpick.github.io/dear-stranger/>
 - 문의·신고: <monpick.contact@gmail.com>
 - © 2026 Dear Stranger
 
@@ -27,19 +27,27 @@ python3 -m http.server 8000
 # → http://localhost:8000/
 ```
 
-### GitHub Pages 배포
+### GitHub Pages 배포 (라이브)
+
+이 저장소는 **`gh-pages` 브랜치의 `/ (root)`** 에서 서빙됩니다. `main`과 `gh-pages`는 같은 내용을 담고 있으니, 수정할 때는 양쪽에 함께 푸시하세요.
+
 ```bash
-git init
+# 최초 배포(이미 완료된 상태)
+git init -b main
 git add .
 git commit -m "Dear Stranger: anonymous postcard exchange"
-git branch -M main
-git remote add origin https://github.com/<계정>/dear-stranger.git
+git remote add origin https://github.com/monpick/dear-stranger.git
 git push -u origin main
-```
-저장소 → **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `/ (root)`** → Save.
-1~2분 뒤 `https://<계정>.github.io/dear-stranger/` 에서 열립니다. 저장소 이름을 `dear-stranger`로 두면 `index.html`의 canonical/OG URL과 그대로 맞습니다.
+git checkout -b gh-pages && git push -u origin gh-pages && git checkout main
 
-> **push는 아직 하지 마세요.** 최종 확인 후 배포합니다.
+# 이후 수정
+python3 tools/build.py            # src/ → index.html 재생성
+git add -A && git commit -m "..."
+git push origin main
+git push origin main:gh-pages     # gh-pages도 같은 커밋으로 갱신
+```
+
+`gh-pages`를 푸시하면 1~2분 뒤 <https://monpick.github.io/dear-stranger/> 가 갱신됩니다. Pages 설정은 **Settings → Pages → Source: Deploy from a branch → `gh-pages` / `/ (root)`** 입니다.
 
 ---
 
