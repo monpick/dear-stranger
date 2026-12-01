@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Dear Stranger — a small anonymous postcard exchange.
+# Static site, no private areas, no admin paths. Crawling is welcome.
+Sitemap: https://monpick.github.io/dear-stranger/sitemap.xml
