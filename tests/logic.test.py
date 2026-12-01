@@ -39,7 +39,9 @@ def main() -> int:
             page.on("pageerror", lambda e: page_errors.append(str(e)))
             page.on(
                 "console",
-                lambda m: console_errors.append(m.text) if m.type == "error" else None,
+                lambda m: console_errors.append(m.text)
+                if m.type == "error" and "googletagmanager" not in m.text and "google-analytics" not in m.text
+                else None,
             )
             page.goto(f"http://127.0.0.1:{port}/index.html?lang=en", wait_until="networkidle")
             page.add_script_tag(path=os.path.join(ROOT, "tests", "core-tests.js"))

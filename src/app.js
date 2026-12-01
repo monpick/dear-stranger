@@ -443,6 +443,19 @@
   /* ---------------- routing ---------------- */
   var currentView = "home";
   var VIEWS = ["home", "write", "read", "passport", "about"];
+  var trackedFirstView = false;
+  // Hash routes are screens, not page loads: send a page view when the reader moves,
+  // so the statistics show which postbox screens people actually open.
+  function trackView(view) {
+    if (!window.gtag || typeof window.gtag !== "function") return;
+    if (!trackedFirstView) { trackedFirstView = true; return; } // the tag sent the landing view already
+    window.gtag("event", "page_view", {
+      page_title: document.title,
+      page_location: location.origin + location.pathname + location.hash,
+      page_path: location.pathname + location.hash,
+      screen: view
+    });
+  }
   function route() {
     var h = (location.hash || "#/").replace(/^#\/?/, "").split("?")[0];
     var view = VIEWS.indexOf(h) >= 0 ? h : "home";
@@ -459,6 +472,7 @@
     window.scrollTo({ top: 0, behavior: "auto" });
     if (view === "read" && !currentCard) drawCard({ silent: true });
     if (view === "passport") renderPassport();
+    trackView(view);
   }
 
   /* ---------------- write flow ---------------- */

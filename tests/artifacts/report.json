@@ -1101,6 +1101,26 @@
       "detail": ""
     },
     {
+      "name": "analytics: gtag queued exactly one GA4 config",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "analytics: ad signals are switched off",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "analytics: opening a screen sends a page view with its path",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "analytics: Global Privacy Control keeps the tag off the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
       "name": "sources: the retired fonts appear nowhere",
       "pass": true,
       "detail": ""
@@ -1136,6 +1156,46 @@
       "detail": ""
     },
     {
+      "name": "sources: all five pages carry the GA4 tag once",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "policy: names Google Analytics 4 and its measurement id",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "policy: discloses _ga_Q60RC1267P",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "policy: discloses 14 months",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "policy: discloses 14개월",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "policy: discloses Do Not Track",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "policy: discloses opt-out browser add-on",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "about: no longer claims there is no analytics",
+      "pass": true,
+      "detail": ""
+    },
+    {
       "name": "no console errors",
       "pass": true,
       "detail": ""
@@ -1159,5 +1219,61 @@
   "console_errors": [],
   "page_errors": [],
   "failed_requests": [],
-  "external_requests": []
+  "external_requests": [],
+  "analytics_requests": [
+    "[1440px] https://www.googletagmanager.com/gtag/js?id=G-Q60RC1267P",
+    "[1440px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bh1v9289777880za208zd9289777880xf1&_p=1796141638321&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=1154193365.1796141640&frm=0&ngs=1&pscdl=noapi&rcb=6&sr=1440x980&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616985~115938465~115938468~120385423~120469145~120469153~121049589~121246026~121246034&sid=1796141639&sct=1&seg=0&dl=http%3A%2F%2F127.0.0.1%2Findex.html%3Flang%3Den&dt=Dear%20Stranger%20%E2%80%94%20an%20anonymous%20postcard%20exchange&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=1712",
+    "[1440px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bh1v9289777880za200zd9289777880xf1&_p=1796141638321&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=1154193365.1796141640&frm=0&ngs=1&pscdl=noapi&rcb=6&sr=1440x980&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=2&tag_exp=115616985~115938465~115938468~120385423~120469145~120469153~121049589~121246026~121246034&dt=Read%20a%20postcard%20%C2%B7%20Dear%20Stranger&dl=http%3A%2F%2F127.0.0.1%3A46563%2Findex.html%23%2Fread&dp=%2Findex.html%23%2Fread&sid=1796141639&sct=1&seg=1&_tu=AAAAABg&en=page_view&_ee=1&ep.screen=read&_et=2534&tfd=4634",
+    "[1440px] https://www.googletagmanager.com/gtag/js?id=G-Q60RC1267P",
+    "[1440px] https://www.googletagmanager.com/gtag/js?id=G-Q60RC1267P",
+    "[1440px] https://www.googletagmanager.com/gtag/js?id=G-Q60RC1267P",
+    "[1440px] https://www.googletagmanager.com/gtag/js?id=G-Q60RC1267P",
+    "[1440px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bh1v9289777880za208zd9289777880xf1&_p=1796141648491&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=1154193365.1796141640&frm=0&ngs=1&pscdl=noapi&rcb=4&sr=1440x980&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616986~115938466~115938469~120385423~120469145~120469153~121049589~121246026~121246034&sid=1796141639&sct=1&seg=1&dl=http%3A%2F%2F127.0.0.1%2Findex.html%3Flang%3Den&dt=Dear%20Stranger%20%E2%80%94%20an%20anonymous%20postcard%20exchange&en=page_view&tfd=3336",
+    "[1440px] https://www.googletagmanager.com/gtag/js?id=G-Q60RC1267P",
+    "[1440px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bh1v9289777880za208zd9289777880xf1&_p=1796141652301&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=1380907592.1796141653&frm=0&ngs=1&pscdl=noapi&rcb=5&sr=1440x1000&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616985~115938466~115938468~120385423~120469145~120469153~121049589~121246026~121246034~123785234&sid=1796141653&sct=1&seg=0&dl=http%3A%2F%2F127.0.0.1%2Findex.html%3Flang%3Den&dt=Write%20a%20postcard%20%C2%B7%20Dear%20Stranger&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=860",
+    "[1440px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bh1v9289777880za200zd9289777880xf1&_p=1796141652301&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEEAAAQ&ae=a&cid=1380907592.1796141653&frm=0&ngs=1&pscdl=noapi&rcb=5&sr=1440x1000&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=2&tag_exp=115616985~115938466~115938468~120385423~120469145~120469153~121049589~121246026~121246034~123785234&sid=1796141653&sct=1&seg=0&dl=http%3A%2F%2F127.0.0.1%2Findex.html%3Flang%3Den&dt=Write%20a%20postcard%20%C2%B7%20Dear%20Stranger&_tu=AAAAABg&en=form_start&ep.form_id=writeForm&ep.form_destination=http%3A%2F%2F127.0.0.1%3A46563%2Findex.html%3Flang%3Den%23%2Fwrite&epn.form_length=26&ep.first_field_id=msgInput&epn.first_field_position=1&_et=1144&tfd=2685",
+    "[1440px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bh1v9289777880za200zd9289777880xf1&_p=1796141652301&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=1380907592.1796141653&frm=0&ngs=1&pscdl=noapi&rcb=5&sr=1440x1000&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=3&tag_exp=115616985~115938466~115938468~120385423~120469145~120469153~121049589~121246026~121246034~123785234&sid=1796141653&sct=1&seg=0&dl=http%3A%2F%2F127.0.0.1%2Findex.html%3Flang%3Den&dt=Write%20a%20postcard%20%C2%B7%20Dear%20Stranger&_tu=AAAAABg&en=scroll&epn.percent_scrolled=90&_et=663&tfd=7357",
+    "[1440px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bh1v9289777880za200zd9289777880xf1&_p=1796141652301&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=1380907592.1796141653&frm=0&ngs=1&pscdl=noapi&rcb=5&sr=1440x1000&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&tag_exp=115616985~115938466~115938468~120385423~120469145~120469153~121049589~121246026~121246034~123785234&dt=Read%20a%20postcard%20%C2%B7%20Dear%20Stranger&dl=http%3A%2F%2F127.0.0.1%3A46563%2Findex.html%23%2Fpassport&dp=%2Findex.html%23%2Fpassport&sid=1796141653&sct=1&seg=1&_tu=AAAAABg&_s=4&tfd=12358",
+    "[1440px] https://www.googletagmanager.com/gtag/js?id=G-Q60RC1267P",
+    "[1440px] https://www.googletagmanager.com/gtag/js?id=G-Q60RC1267P",
+    "[1440px] https://www.googletagmanager.com/gtag/js?id=G-Q60RC1267P",
+    "[1440px] https://www.googletagmanager.com/gtag/js?id=G-Q60RC1267P",
+    "[1440px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bh1v9289777880za208zd9289777880xf1&_p=1796141667586&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=1380907592.1796141653&frm=0&ngs=1&pscdl=noapi&rcb=1&sr=1440x1000&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616985~115938466~115938469~120385423~120469145~120469153~121049589~121246026~121246034&sid=1796141653&sct=1&seg=1&dl=http%3A%2F%2F127.0.0.1%2Findex.html%3Flang%3Den&dt=Stamp%20passport%20%C2%B7%20Dear%20Stranger&en=page_view&tfd=928",
+    "[1440px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bh1v9289777880za200zd9289777880xf1&_p=1796141667586&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=1380907592.1796141653&frm=0&ngs=1&pscdl=noapi&rcb=1&sr=1440x1000&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=2&tag_exp=115616985~115938466~115938469~120385423~120469145~120469153~121049589~121246026~121246034&dt=Write%20a%20postcard%20%C2%B7%20Dear%20Stranger&dl=http%3A%2F%2F127.0.0.1%3A46563%2Findex.html%23%2Fwrite&dp=%2Findex.html%23%2Fwrite&sid=1796141653&sct=1&seg=1&_tu=AAAAABg&en=page_view&_ee=1&ep.screen=write&_et=746&tfd=1874",
+    "[1440px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bh1v9289777880za200zd9289777880xf1&_p=1796141667586&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEEAAAQ&ae=a&cid=1380907592.1796141653&frm=0&ngs=1&pscdl=noapi&rcb=1&sr=1440x1000&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=3&tag_exp=115616985~115938466~115938469~120385423~120469145~120469153~121049589~121246026~121246034&sid=1796141653&sct=1&seg=1&dl=http%3A%2F%2F127.0.0.1%2Findex.html%3Flang%3Den&dt=Write%20a%20postcard%20%C2%B7%20Dear%20Stranger&_tu=AAAAABg&en=form_start&ep.form_id=writeForm&ep.form_destination=http%3A%2F%2F127.0.0.1%3A46563%2Findex.html%3Flang%3Den%23%2Fwrite&epn.form_length=26&ep.first_field_id=msgInput&epn.first_field_position=1&_et=934&tfd=2099",
+    "[1440px] https://www.googletagmanager.com/gtag/js?id=G-Q60RC1267P",
+    "[1440px] https://www.googletagmanager.com/gtag/js?id=G-Q60RC1267P",
+    "[1440px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bh1v9289777880za208zd9289777880xf1&_p=1796141672962&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=1380907592.1796141653&frm=0&ngs=1&pscdl=noapi&rcb=5&sr=1440x1000&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616986~115938465~115938469~120385422~120469145~120469153~121049589~121246026~121246034&sid=1796141653&sct=1&seg=1&dl=http%3A%2F%2F127.0.0.1%2Findex.html%3Flang%3Den&dt=Dear%20Stranger%20%E2%80%94%20an%20anonymous%20postcard%20exchange&en=page_view&tfd=847",
+    "[390px] https://www.googletagmanager.com/gtag/js?id=G-Q60RC1267P",
+    "[390px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bh1v9289777880za208zd9289777880xf1&_p=1796141677448&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=1179166196.1796141678&frm=0&ngs=1&pscdl=noapi&rcb=16&sr=390x844&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=ko-kr&_s=1&tag_exp=115616986~115938466~115938468~120385422~120469145~120469153~121049589~121246026~121246034~123785233&sid=1796141678&sct=1&seg=0&dl=http%3A%2F%2F127.0.0.1%2Findex.html&dt=Dear%20Stranger%20%E2%80%94%20%EC%9D%B5%EB%AA%85%20%EC%97%BD%EC%84%9C%20%EA%B5%90%ED%99%98&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=724",
+    "[1440px] https://www.googletagmanager.com/gtag/js?id=G-Q60RC1267P",
+    "[1440px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bh1v9289777880za208zd9289777880xf1&_p=1796141680903&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=137633245.1796141682&frm=0&ngs=1&pscdl=noapi&rcb=7&sr=1440x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616985~115938465~115938469~120385423~120469145~120469153~121049589~121246026~121246034&sid=1796141681&sct=1&seg=0&dl=http%3A%2F%2F127.0.0.1%2Findex.html&dt=Dear%20Stranger%20%E2%80%94%20an%20anonymous%20postcard%20exchange&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=928",
+    "[1440px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bh1v9289777880za200zd9289777880xf1&_p=1796141680903&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=137633245.1796141682&frm=0&ngs=1&pscdl=noapi&rcb=7&sr=1440x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&tag_exp=115616985~115938465~115938469~120385423~120469145~120469153~121049589~121246026~121246034&dt=Write%20a%20postcard%20%C2%B7%20Dear%20Stranger&dl=http%3A%2F%2F127.0.0.1%3A46563%2Findex.html%23%2Fwrite&dp=%2Findex.html%23%2Fwrite&sid=1796141681&sct=1&seg=1&_tu=AAAAABg&_s=2&tfd=2470",
+    "[1440px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bh1v9289777880za200zd9289777880xf1&_p=1796141680903&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEEAAAQ&ae=a&cid=137633245.1796141682&frm=0&ngs=1&pscdl=noapi&rcb=7&sr=1440x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=3&tag_exp=115616985~115938465~115938469~120385423~120469145~120469153~121049589~121246026~121246034&sid=1796141681&sct=1&seg=1&dl=http%3A%2F%2F127.0.0.1%2Findex.html&dt=Read%20a%20postcard%20%C2%B7%20Dear%20Stranger&_tu=AAAAABg&en=form_start&ep.form_id=writeForm&ep.form_destination=http%3A%2F%2F127.0.0.1%3A46563%2Findex.html%23%2Fread&epn.form_length=26&ep.first_field_id=msgInput&epn.first_field_position=1&_et=35&tfd=3079",
+    "[1440px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bh1v9289777880za200zd9289777880xf1&_p=1796141680903&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=137633245.1796141682&frm=0&ngs=1&pscdl=noapi&rcb=7&sr=1440x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=4&tag_exp=115616985~115938465~115938469~120385423~120469145~120469153~121049589~121246026~121246034&sid=1796141681&sct=1&seg=1&dl=http%3A%2F%2F127.0.0.1%2Findex.html&dt=Read%20a%20postcard%20%C2%B7%20Dear%20Stranger&_tu=AAAAABg&en=scroll&epn.percent_scrolled=90&_et=599&tfd=3221",
+    "[1280px] https://www.googletagmanager.com/gtag/js?id=G-Q60RC1267P",
+    "[1280px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bh1v9289777880za208zd9289777880xf1&_p=1796141684584&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=729796213.1796141685&frm=0&ngs=1&pscdl=noapi&rcb=1&sr=1280x860&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938465~115938469~120385423~120469145~120469153~121049589~121246026~121246034&sid=1796141685&sct=1&seg=0&dl=http%3A%2F%2F127.0.0.1%2Findex.html&dt=Dear%20Stranger%20%E2%80%94%20an%20anonymous%20postcard%20exchange&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=827",
+    "[1280px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bh1v9289777880za200zd9289777880xf1&_p=1796141684584&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=729796213.1796141685&frm=0&ngs=1&pscdl=noapi&rcb=1&sr=1280x860&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&tag_exp=115938465~115938469~120385423~120469145~120469153~121049589~121246026~121246034&dt=Write%20a%20postcard%20%C2%B7%20Dear%20Stranger&dl=http%3A%2F%2F127.0.0.1%3A46563%2Findex.html%23%2Fwrite&dp=%2Findex.html%23%2Fwrite&sid=1796141685&sct=1&seg=1&_tu=AAAAABg&_s=2&tfd=2264",
+    "[1280px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bh1v9289777880za200zd9289777880xf1&_p=1796141684584&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEEAAAQ&ae=a&cid=729796213.1796141685&frm=0&ngs=1&pscdl=noapi&rcb=1&sr=1280x860&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=3&tag_exp=115938465~115938469~120385423~120469145~120469153~121049589~121246026~121246034&sid=1796141685&sct=1&seg=1&dl=http%3A%2F%2F127.0.0.1%2Findex.html&dt=Read%20a%20postcard%20%C2%B7%20Dear%20Stranger&_tu=AAAAABg&en=form_start&ep.form_id=writeForm&ep.form_destination=http%3A%2F%2F127.0.0.1%3A46563%2Findex.html%23%2Fread&epn.form_length=26&ep.first_field_id=msgInput&epn.first_field_position=1&_et=7&tfd=2908",
+    "[1280px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bh1v9289777880za200zd9289777880xf1&_p=1796141684584&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=729796213.1796141685&frm=0&ngs=1&pscdl=noapi&rcb=1&sr=1280x860&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=4&tag_exp=115938465~115938469~120385423~120469145~120469153~121049589~121246026~121246034&sid=1796141685&sct=1&seg=1&dl=http%3A%2F%2F127.0.0.1%2Findex.html&dt=Read%20a%20postcard%20%C2%B7%20Dear%20Stranger&_tu=AAAAABg&en=scroll&epn.percent_scrolled=90&_et=636&tfd=3067",
+    "[390px] https://www.googletagmanager.com/gtag/js?id=G-Q60RC1267P",
+    "[390px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bi0h2v9289777880za208zd9289777880xf1&_p=1796141688198&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=1385856413.1796141689&frm=0&ngs=1&pscdl=noapi&rcb=11&sr=390x844&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=ko-kr&_s=1&tag_exp=115938465~115938469~120385422~120469145~120469153~121049589~121246026~121246034&sid=1796141688&sct=1&seg=0&dl=http%3A%2F%2F127.0.0.1%2Findex.html&dt=Dear%20Stranger%20%E2%80%94%20%EC%9D%B5%EB%AA%85%20%EC%97%BD%EC%84%9C%20%EA%B5%90%ED%99%98&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=607",
+    "[390px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bi0h2v9289777880za200zd9289777880xf1&_p=1796141688198&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=1385856413.1796141689&frm=0&ngs=1&pscdl=noapi&rcb=11&sr=390x844&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=ko-kr&tag_exp=115938465~115938469~120385422~120469145~120469153~121049589~121246026~121246034&dt=%EC%97%BD%EC%84%9C%20%EC%93%B0%EA%B8%B0%20%C2%B7%20Dear%20Stranger&dl=http%3A%2F%2F127.0.0.1%3A46563%2Findex.html%23%2Fwrite&dp=%2Findex.html%23%2Fwrite&sid=1796141688&sct=1&seg=1&_tu=AAAAABg&_s=2&tfd=2091",
+    "[390px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bi0h2v9289777880za200zd9289777880xf1&_p=1796141688198&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEEAAAQ&ae=a&cid=1385856413.1796141689&frm=0&ngs=1&pscdl=noapi&rcb=11&sr=390x844&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=ko-kr&_s=3&tag_exp=115938465~115938469~120385422~120469145~120469153~121049589~121246026~121246034&sid=1796141688&sct=1&seg=1&dl=http%3A%2F%2F127.0.0.1%2Findex.html&dt=%EC%97%BD%EC%84%9C%20%EC%9D%BD%EA%B8%B0%20%C2%B7%20Dear%20Stranger&_tu=AAAAABg&en=form_start&ep.form_id=writeForm&ep.form_destination=http%3A%2F%2F127.0.0.1%3A46563%2Findex.html%23%2Fread&epn.form_length=26&ep.first_field_id=msgInput&epn.first_field_position=1&_et=34&tfd=2767",
+    "[360px] https://www.googletagmanager.com/gtag/js?id=G-Q60RC1267P",
+    "[360px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bh1v9289777880za208zd9289777880xf1&_p=1796141691477&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=326297618.1796141692&frm=0&ngs=1&pscdl=noapi&rcb=8&sr=360x800&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=ko-kr&_s=1&tag_exp=115616986~115938466~115938468~119793972~120385423~120469145~120469153~121049589~121246026~121246034&sid=1796141691&sct=1&seg=0&dl=http%3A%2F%2F127.0.0.1%2Findex.html&dt=Dear%20Stranger%20%E2%80%94%20%EC%9D%B5%EB%AA%85%20%EC%97%BD%EC%84%9C%20%EA%B5%90%ED%99%98&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=545",
+    "[360px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bh1v9289777880za200zd9289777880xf1&_p=1796141691477&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=326297618.1796141692&frm=0&ngs=1&pscdl=noapi&rcb=8&sr=360x800&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=ko-kr&tag_exp=115616986~115938466~115938468~119793972~120385423~120469145~120469153~121049589~121246026~121246034&dt=%EC%97%BD%EC%84%9C%20%EC%93%B0%EA%B8%B0%20%C2%B7%20Dear%20Stranger&dl=http%3A%2F%2F127.0.0.1%3A46563%2Findex.html%23%2Fwrite&dp=%2Findex.html%23%2Fwrite&sid=1796141691&sct=1&seg=1&_tu=AAAAABg&_s=2&tfd=1942",
+    "[360px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bh1v9289777880za200zd9289777880xf1&_p=1796141691477&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEEAAAQ&ae=a&cid=326297618.1796141692&frm=0&ngs=1&pscdl=noapi&rcb=8&sr=360x800&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=ko-kr&_s=3&tag_exp=115616986~115938466~115938468~119793972~120385423~120469145~120469153~121049589~121246026~121246034&sid=1796141691&sct=1&seg=1&dl=http%3A%2F%2F127.0.0.1%2Findex.html&dt=%EC%97%BD%EC%84%9C%20%EC%9D%BD%EA%B8%B0%20%C2%B7%20Dear%20Stranger&_tu=AAAAABg&en=form_start&ep.form_id=writeForm&ep.form_destination=http%3A%2F%2F127.0.0.1%3A46563%2Findex.html%23%2Fread&epn.form_length=26&ep.first_field_id=msgInput&epn.first_field_position=1&_et=34&tfd=2646",
+    "[1440px] https://www.googletagmanager.com/gtag/js?id=G-Q60RC1267P",
+    "[1440px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bh1h1v9289777880za208zd9289777880xf1&_p=1796141694652&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=1951348478.1796141695&frm=0&ngs=1&pscdl=noapi&rcb=9&sr=1440x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616986~115938466~115938469~120385423~120469145~120469153~121049589~121246026~121246034&sid=1796141694&sct=1&seg=0&dl=http%3A%2F%2F127.0.0.1%2Fprivacy.html&dt=Privacy%20policy%20%C2%B7%20Dear%20Stranger&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=327",
+    "[1440px] https://www.googletagmanager.com/gtag/js?id=G-Q60RC1267P",
+    "[1440px] https://www.googletagmanager.com/gtag/js?id=G-Q60RC1267P",
+    "[390px] https://www.googletagmanager.com/gtag/js?id=G-Q60RC1267P",
+    "[390px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bh1v9289777880za208zd9289777880xf1&_p=1796141697603&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=1606659163.1796141698&frm=0&ngs=1&pscdl=noapi&rcb=11&sr=390x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616986~115938465~115938469~119793974~120385423~120469145~120469153~121049589~121246026~121246034&sid=1796141697&sct=1&seg=0&dl=http%3A%2F%2F127.0.0.1%2Fprivacy.html&dt=Privacy%20policy%20%C2%B7%20Dear%20Stranger&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=321",
+    "[390px] https://www.googletagmanager.com/gtag/js?id=G-Q60RC1267P",
+    "[390px] https://www.googletagmanager.com/gtag/js?id=G-Q60RC1267P",
+    "[1280px] https://www.googletagmanager.com/gtag/js?id=G-Q60RC1267P",
+    "[1280px] https://www.google-analytics.com/g/collect?v=2&tid=G-Q60RC1267P&gtm=45je6bh1v9289777880za208zd9289777880xf1&_p=1796141702301&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=822544351.1796141703&frm=0&ngs=1&pscdl=noapi&rcb=16&sr=1280x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616985~115938466~115938469~119860442~120385422~120469145~120469153~121049589~121246026~121246034&sid=1796141702&sct=1&seg=0&dl=http%3A%2F%2F127.0.0.1%2Findex.html%3Flang%3Den&dt=Dear%20Stranger%20%E2%80%94%20an%20anonymous%20postcard%20exchange&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=713"
+  ],
+  "analytics_notes": []
 }

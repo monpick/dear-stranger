@@ -2,6 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Google Analytics 4 — Dear Stranger property. Not loaded when the browser asks not to be tracked. -->
+<script>
+(function () {
+  if (navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  gtag("js", new Date());
+  gtag("config", "G-Q60RC1267P", { allow_google_signals: false, allow_ad_personalization_signals: false });
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=G-Q60RC1267P";
+  document.head.appendChild(s);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About this project · Dear Stranger</title>
 <meta name="description" content="How Dear Stranger was made: four original card paintings, fourteen hand-drawn stamps, four languages, no chat, no photos, no stock art.">
@@ -79,7 +93,7 @@
         <li>No photographs. A picture can carry someone else's work, or someone else's face.</li>
         <li>No accounts, no email, no phone number, no sign-up.</li>
         <li>No chat, no comments, no likes, no follower counts.</li>
-        <li>No analytics, no cookies, no advertising trackers. The one marked “Advertisement” area is deliberately empty.</li>
+        <li>No advertising trackers. One analytics cookie counts visits and where they came from; it never sees what anyone writes, and section 03 of the <a href="privacy.html">privacy policy</a> says exactly what it records and how to refuse it. The one marked “Advertisement” area is deliberately empty.</li>
         <li>No server in its default mode: your cards live in your own browser's storage.</li>
       </ul>
 

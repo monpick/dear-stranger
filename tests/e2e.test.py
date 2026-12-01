@@ -37,6 +37,11 @@ console_errors = []
 page_errors = []
 failed_requests = []
 external_requests = []
+analytics_requests = []
+analytics_notes = []
+
+GA_HOSTS = ("googletagmanager.com", "google-analytics.com", "analytics.google.com")
+GA_ID = "G-Q60RC1267P"
 
 
 def check(name, cond, detail=""):
@@ -57,21 +62,32 @@ def serve():
 def watch(page, tag):
     def on_console(m):
         if m.type == "error":
-            console_errors.append(f"[{tag}] {m.text}")
+            # the analytics script may be blocked in the test sandbox; that is noted, not a defect
+            if any(h in m.text for h in GA_HOSTS):
+                analytics_notes.append(f"[{tag}] {m.text}")
+            else:
+                console_errors.append(f"[{tag}] {m.text}")
 
     def on_failed(r):
         # a favicon or aborted download is still a defect worth seeing
-        failed_requests.append(f"[{tag}] {r.url} {r.failure}")
+        if any(h in r.url for h in GA_HOSTS):
+            analytics_notes.append(f"[{tag}] failed {r.url} {r.failure}")
+        else:
+            failed_requests.append(f"[{tag}] {r.url} {r.failure}")
 
     page.on("console", on_console)
     page.on("pageerror", lambda e: page_errors.append(f"[{tag}] {e}"))
     page.on("requestfailed", on_failed)
-    page.on(
-        "request",
-        lambda r: external_requests.append(f"[{tag}] {r.url}")
-        if not r.url.startswith("http://127.0.0.1") and not r.url.startswith("data:")
-        else None,
-    )
+
+    def on_request(r):
+        if r.url.startswith("http://127.0.0.1") or r.url.startswith("data:"):
+            return
+        if any(h in r.url for h in GA_HOSTS):
+            analytics_requests.append(f"[{tag}] {r.url}")
+        else:
+            external_requests.append(f"[{tag}] {r.url}")
+
+    page.on("request", on_request)
 
 
 OVERFLOW_JS = """() => {
@@ -571,6 +587,40 @@ def main():
             check("og: cover is not blank", any(lo != hi for lo, hi in extrema))
 
             # ---------------------------------------------------------------
+            # 11b. analytics: GA4 tag, SPA page views, and the opt-out signal
+            # ---------------------------------------------------------------
+            ctx, pg = new_page(browser, 1280, 900)
+            goto(pg, base, "/index.html?lang=en")
+            pg.wait_for_timeout(1200)
+            queued = pg.evaluate("() => (window.dataLayer || []).map(a => Array.from(a))")
+            configs = [a for a in queued if len(a) >= 2 and a[0] == "config"]
+            check("analytics: gtag queued exactly one GA4 config",
+                  len(configs) == 1 and configs[0][1] == GA_ID, configs[:3])
+            opts = configs[0][2] if configs and len(configs[0]) >= 3 else {}
+            check("analytics: ad signals are switched off",
+                  opts.get("allow_google_signals") is False and opts.get("allow_ad_personalization_signals") is False,
+                  opts)
+            pg.click('#mainNav a[data-nav="read"]')
+            pg.wait_for_timeout(500)
+            views = [a for a in pg.evaluate("() => (window.dataLayer || []).map(a => Array.from(a))")
+                     if len(a) >= 2 and a[0] == "event" and a[1] == "page_view"]
+            check("analytics: opening a screen sends a page view with its path",
+                  bool(views) and any("#/read" in str(v[2].get("page_path", "")) for v in views if len(v) >= 3),
+                  views[:2])
+            ctx.close()
+
+            ctx2 = browser.new_context(viewport={"width": 1280, "height": 900})
+            ctx2.add_init_script(
+                "Object.defineProperty(Navigator.prototype, 'globalPrivacyControl', { configurable: true, get: function () { return true; } });")
+            pg2 = ctx2.new_page()
+            watch(pg2, "gpc")
+            goto(pg2, base, "/index.html?lang=en")
+            pg2.wait_for_timeout(600)
+            check("analytics: Global Privacy Control keeps the tag off the page",
+                  pg2.evaluate("() => typeof window.gtag === 'undefined' && !document.querySelector('script[src*=googletagmanager]')"))
+            ctx2.close()
+
+            # ---------------------------------------------------------------
             # 12. source audit: no retired fonts, no dead files
             # ---------------------------------------------------------------
             old_fonts, missing_assets = audit_sources()
@@ -586,6 +636,30 @@ def main():
                 built = fh.read()
             check("sources: the built page bundles the new faces",
                   all(name in built for name in ("Cormorant Garamond", "Gowun Batang", "Plus Jakarta Sans")))
+
+            # every page carries the GA4 tag once, and the policy says what it really does
+            tag_issues = []
+            for name in ("index.html", "about.html", "privacy.html", "terms.html", "404.html"):
+                with open(os.path.join(ROOT, name), encoding="utf-8") as fh:
+                    html = fh.read()
+                if html.count(f'gtag("config", "{GA_ID}"') != 1:
+                    tag_issues.append(f"{name}: config count {html.count(f'gtag(\"config\", \"{GA_ID}\"')}")
+                if f"googletagmanager.com/gtag/js?id={GA_ID}" not in html:
+                    tag_issues.append(f"{name}: loader missing")
+                if "globalPrivacyControl" not in html:
+                    tag_issues.append(f"{name}: no opt-out check")
+            check("sources: all five pages carry the GA4 tag once", not tag_issues, tag_issues)
+
+            with open(os.path.join(ROOT, "privacy.html"), encoding="utf-8") as fh:
+                policy = fh.read()
+            check("policy: names Google Analytics 4 and its measurement id",
+                  "Google Analytics 4" in policy and GA_ID in policy)
+            for needle in ("_ga_Q60RC1267P", "14 months", "14개월", "Do Not Track", "opt-out browser add-on"):
+                check(f"policy: discloses {needle}", needle in policy)
+            with open(os.path.join(ROOT, "about.html"), encoding="utf-8") as fh:
+                about = fh.read()
+            check("about: no longer claims there is no analytics",
+                  "No analytics, no cookies" not in about and "analytics" in about.lower())
 
             browser.close()
     finally:
@@ -612,6 +686,11 @@ def main():
         print(f"\nexternal requests ({len(external_requests)}):")
         for e in external_requests[:10]:
             print("  ", e)
+    print(f"\nanalytics requests: {len(analytics_requests)} (allowed hosts only)")
+    if analytics_notes:
+        print(f"analytics notes ({len(analytics_notes)}):")
+        for e in analytics_notes[:5]:
+            print("  ", e)
 
     check("no console errors", not console_errors, console_errors[:3])
     check("no page errors", not page_errors, page_errors[:3])
@@ -621,7 +700,9 @@ def main():
     with open(os.path.join(ART, "report.json"), "w", encoding="utf-8") as fh:
         json.dump({"results": results, "console_errors": console_errors,
                    "page_errors": page_errors, "failed_requests": failed_requests,
-                   "external_requests": external_requests}, fh, ensure_ascii=False, indent=2)
+                   "external_requests": external_requests,
+                   "analytics_requests": analytics_requests,
+                   "analytics_notes": analytics_notes}, fh, ensure_ascii=False, indent=2)
 
     ok = not failed and not console_errors and not page_errors and not failed_requests and not external_requests
     return 0 if ok else 1

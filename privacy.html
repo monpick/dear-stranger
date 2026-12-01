@@ -2,6 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Google Analytics 4 — Dear Stranger property. Not loaded when the browser asks not to be tracked. -->
+<script>
+(function () {
+  if (navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  gtag("js", new Date());
+  gtag("config", "G-Q60RC1267P", { allow_google_signals: false, allow_ad_personalization_signals: false });
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=G-Q60RC1267P";
+  document.head.appendChild(s);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy · Dear Stranger</title>
 <meta name="description" content="What Dear Stranger keeps, where it keeps it, and how to erase it. Your postcards live in your own browser.">
@@ -24,8 +38,8 @@
   <div class="wrap">
     <p class="kicker">Privacy policy</p>
     <h1>Your words stay where you put them.</h1>
-    <p class="sub">Dear Stranger is a static, single-page project. In its default mode it has no server, no accounts, no analytics and no cookies. Everything you write stays in your own browser.</p>
-    <div class="meta"><span>Effective 1 December 2026</span><span>Version 1.0</span><span>Contact: monpick.contact@gmail.com</span></div>
+    <p class="sub">Dear Stranger is a static, single-page project. It has no server, no accounts, and no cookies of its own apart from one analytics cookie that counts visits and where they came from (section 03). Everything you write stays in your own browser.</p>
+    <div class="meta"><span>Effective 2 December 2026</span><span>Version 1.1</span><span>Contact: monpick.contact@gmail.com</span></div>
 
     <article>
       <h2><span class="n">01</span>Who runs this</h2>
@@ -39,12 +53,17 @@
         <li><strong>Your stamp passport</strong> — which stamps you have collected and when.</li>
         <li><strong>Your language choice</strong> — so the page opens in English or Korean next time.</li>
       </ul>
-      <p>This information never leaves your device in the default mode. It is not transmitted to us, because there is no server to transmit it to. We cannot read it, and we cannot recover it for you.</p>
+      <p>This information never leaves your device in the default mode. It is not transmitted to us, because there is no server to transmit it to. We cannot read it, and we cannot recover it for you. The visit statistics described in section 03 are a separate thing and never include any of it.</p>
 
       <div class="note"><p><strong>Please treat it as public.</strong> Anything you write in a postcard is meant to be read by a stranger. Do not write your address, phone number, ID numbers, passwords, or anything about another person that they would not want shared.</p></div>
 
       <h2><span class="n">03</span>Cookies, analytics, advertising</h2>
-      <p>No cookies are set. No analytics, tracking pixels, fingerprinting, or third-party scripts are loaded. The page requests no external fonts, images or scripts; every picture and stamp is served from this site.</p>
+      <p>One analytics service runs on this site: <strong>Google Analytics 4</strong>, measurement ID <code>G-Q60RC1267P</code>, provided by Google LLC. It exists so that the maker can see how many people visit and where they arrive from — for example, whether a card linked from an Instagram post was opened, and which screen people spend time on. It is the only third-party script the site loads.</p>
+      <p><strong>What it sets.</strong> Two first-party cookies, <code>_ga</code> and <code>_ga_Q60RC1267P</code>, kept for up to two years. Their only job is to tell a returning browser from a new one.</p>
+      <p><strong>What it records.</strong> The page path and the screen you open (postbox, write, read, stamp passport, about); the site or post that referred you, when your browser sends one; the approximate city or country worked out from your IP address, which Google does not store; your browser language, screen size, device type and browser name. Its enhanced measurement also counts scrolls, outbound link clicks, file downloads and video plays.</p>
+      <p><strong>What it never receives.</strong> The text of any postcard or reply, the name or city you type, your stamp passport, or anything else kept in this browser. Those stay on your device.</p>
+      <p><strong>What we switch off.</strong> Google Signals and ads personalisation are disabled, so this data is not joined to a Google account, is not used to build an advertising profile, and is not shared with advertisers. Google processes it on our behalf and keeps it for 14 months; the maker only reads aggregated reports. Because Google runs the service, the measurements are processed on Google's servers, which may be outside the Republic of Korea, mainly in the United States.</p>
+      <p><strong>How to refuse it.</strong> Block or delete cookies for this site in your browser — every feature keeps working. Google also offers an <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Analytics opt-out browser add-on</a>. When your browser sends <em>Do Not Track</em> or <em>Global Privacy Control</em>, the analytics tag is not loaded at all.</p>
       <p>The home page reserves one empty area with the word “Advertisement” on it. Nothing is loaded there today. If advertising is ever enabled, this policy and the page will be updated first, and any ad provider that uses cookies will be named here with a way to opt out.</p>
 
       <h2><span class="n">04</span>If live delivery is switched on</h2>
@@ -55,14 +74,15 @@
         <li><strong>See your data:</strong> open your browser's developer tools → Application → Local Storage → this site.</li>
         <li><strong>Erase everything:</strong> clear site data for this page, or run <code>localStorage.removeItem('dearstranger:v1')</code> in the console. The passport, cards and replies are deleted immediately and cannot be restored.</li>
         <li><strong>Stop the storage:</strong> use a private window; storage disappears when you close it.</li>
+        <li><strong>Stop the visit statistics:</strong> block cookies for this site, or send Do Not Track / Global Privacy Control; section 03 has the details.</li>
       </ul>
 
       <h2><span class="n">06</span>Children</h2>
       <p>Dear Stranger is not directed at children under 14. If you are under 14, please do not use it. There is no age verification, but there is also nothing to sign up for.</p>
 
       <h2><span class="n">07</span>Your rights, and our limits</h2>
-      <p>Because we hold no personal data in the default mode, there is nothing for us to export, correct or delete on your behalf — the copy is in your hands. If live delivery is enabled, you may write to the contact address to ask what is stored about a card you sent, to have it removed, or to object to its storage. Requests are answered within 30 days.</p>
-      <p>The site is operated from the Republic of Korea. Where the GDPR or similar laws apply, the legal basis for any future storage would be your consent, given by pressing “send”, and the purpose would be solely to deliver the card to another reader.</p>
+      <p>Because we hold no personal data in the default mode, there is nothing for us to export, correct or delete on your behalf — the copy is in your hands. The visit statistics in section 03 are pseudonymous traffic counts that cannot be traced back to you by the maker; you can refuse them as described there, and you may write to the contact address to ask about or object to them. If live delivery is enabled, you may write to the contact address to ask what is stored about a card you sent, to have it removed, or to object to its storage. Requests are answered within 30 days.</p>
+      <p>The site is operated from the Republic of Korea. Where the GDPR or similar laws apply, the legal basis for any future storage of a sent card would be your consent, given by pressing “send”, and the purpose would be solely to deliver the card to another reader. The visit statistics are not used to identify you and can be refused at any time as described in section 03.</p>
 
       <h2><span class="n">08</span>Changes</h2>
       <p>If this policy changes, the effective date above changes with it, and material changes will be described on the about page. This page always shows the current version.</p>
@@ -78,11 +98,16 @@
 
       <h2><span class="n">02</span>무엇을, 어디에 저장하나요</h2>
       <p>기본 버전은 브라우저의 <strong>localStorage</strong>(키 <code>dearstranger:v1</code>)에 다음 네 가지를 저장합니다. 내가 쓴 엽서(내용·그림·우표·이름·도시), 내가 쓴 답장(내용·우표·어떤 엽서에 답했는지), 우표 수첩(모은 우표와 날짜), 언어 설정.</p>
-      <p>이 정보는 기본 모드에서 기기를 떠나지 않습니다. 보낼 서버가 없기 때문입니다. 운영자는 이 내용을 읽을 수 없고, 복구해 드릴 수도 없습니다.</p>
+      <p>이 정보는 기본 모드에서 기기를 떠나지 않습니다. 보낼 서버가 없기 때문입니다. 운영자는 이 내용을 읽을 수 없고, 복구해 드릴 수도 없습니다. 03의 방문 통계는 이와 별개이며, 위 내용은 그쪽으로 전혀 전송되지 않습니다.</p>
       <div class="note"><p><strong>공개되는 글이라고 생각해 주세요.</strong> 엽서에 쓴 글은 낯선 사람이 읽습니다. 주소, 전화번호, 신분증 번호, 비밀번호, 다른 사람이 공개를 원하지 않을 이야기는 쓰지 마세요.</p></div>
 
       <h2><span class="n">03</span>쿠키·분석·광고</h2>
-      <p>쿠키를 쓰지 않습니다. 분석 도구, 추적 픽셀, 지문 수집, 외부 스크립트도 없습니다. 외부 폰트·이미지·스크립트를 불러오지 않으며, 모든 그림과 우표는 이 사이트에서만 제공됩니다.</p>
+      <p>이 사이트에서 돌아가는 분석 도구는 <strong>Google Analytics 4</strong>(측정 ID <code>G-Q60RC1267P</code>, 제공: Google LLC) 하나입니다. 얼마나 많은 사람이 찾아오고 어디서 들어왔는지 — 예를 들어 인스타그램에 올린 카드를 눌러 들어왔는지, 어느 화면에 머물렀는지 — 를 운영자가 확인하기 위해서이며, 이 사이트가 불러오는 유일한 외부 스크립트입니다.</p>
+      <p><strong>저장하는 것.</strong> 자사 쿠키 두 개 <code>_ga</code>, <code>_ga_Q60RC1267P</code>(최대 2년). 다시 온 브라우저인지 새 브라우저인지 구분하는 것이 전부입니다.</p>
+      <p><strong>기록하는 것.</strong> 페이지 경로와 연 화면(우체통·쓰기·읽기·우표 수첩·소개), 들어온 경로(브라우저가 알려 줄 때), IP 주소로 계산한 대략의 도시·국가(IP 자체는 저장하지 않음), 브라우저 언어·화면 크기·기기와 브라우저 이름. 향상된 측정으로 스크롤, 외부 링크 클릭, 파일 다운로드, 동영상 재생도 함께 집계합니다.</p>
+      <p><strong>보내지 않는 것.</strong> 엽서와 답장의 글, 직접 입력한 이름·도시, 우표 수첩, 이 브라우저에 저장된 나머지 내용. 이것들은 기기 안에만 있습니다.</p>
+      <p><strong>사용하지 않는 것.</strong> Google 신호와 광고 개인화는 켜지 않습니다. 따라서 이 데이터는 Google 계정과 연결되지 않고, 광고 프로필을 만드는 데 쓰이지 않으며, 광고주와 공유되지 않습니다. Google은 운영자를 대신해 처리하는 수탁자이며 보관 기간은 14개월이고, 운영자는 집계된 보고서만 봅니다. Google이 서비스를 운영하므로 계측값은 대한민국 밖(주로 미국)의 Google 서버에서 처리됩니다.</p>
+      <p><strong>거부하는 방법.</strong> 브라우저에서 이 사이트의 쿠키를 차단하거나 지우면 됩니다. 사이트 기능은 그대로 동작합니다. Google의 <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">애널리틱스 거부 브라우저 부가기능</a>을 쓰는 방법도 있습니다. 브라우저가 ‘추적 안 함(Do Not Track)’이나 ‘Global Privacy Control’을 보내면 분석 태그를 아예 불러오지 않습니다.</p>
       <p>첫 화면에 “광고”라고 표시된 빈 자리가 하나 있습니다. 지금은 아무것도 불러오지 않습니다. 광고를 붙이게 되면 이 방침을 먼저 고치고, 쿠키를 쓰는 광고 제공자와 거부 방법을 이곳에 적겠습니다.</p>
 
       <h2><span class="n">04</span>실시간 전송을 켜는 경우</h2>
@@ -93,13 +118,14 @@
         <li><strong>내 데이터 보기:</strong> 브라우저 개발자 도구 → Application → Local Storage에서 확인할 수 있습니다.</li>
         <li><strong>전부 지우기:</strong> 이 사이트의 사이트 데이터를 지우거나 콘솔에서 <code>localStorage.removeItem('dearstranger:v1')</code>을 실행하세요. 수첩·엽서·답장이 즉시 사라지고 복구되지 않습니다.</li>
         <li><strong>저장 피하기:</strong> 시크릿 창을 쓰면 창을 닫을 때 저장이 사라집니다.</li>
+        <li><strong>방문 통계 거부:</strong> 이 사이트의 쿠키를 차단하거나 ‘추적 안 함’·‘Global Privacy Control’을 보내면 됩니다. 자세한 내용은 03에 있습니다.</li>
       </ul>
 
       <h2><span class="n">06</span>아동</h2>
       <p>만 14세 미만을 대상으로 하지 않습니다. 만 14세 미만은 이용하지 말아 주세요. 나이 확인 절차는 없지만, 가입할 것도 없습니다.</p>
 
       <h2><span class="n">07</span>권리와 한계</h2>
-      <p>기본 모드에서는 운영자가 보관하는 개인정보가 없으므로 대신 열람·정정·삭제해 드릴 것이 없습니다. 사본은 이용자의 손안에 있습니다. 실시간 전송을 켠 경우에는 위 주소로 보낸 엽서에 관해 문의할 수 있고, 30일 안에 답합니다. 사이트는 대한민국에서 운영됩니다.</p>
+      <p>기본 모드에서는 운영자가 보관하는 개인정보가 없으므로 대신 열람·정정·삭제해 드릴 것이 없습니다. 사본은 이용자의 손안에 있습니다. 03의 방문 통계는 운영자가 특정인을 알아낼 수 없는 익명에 가까운 집계이며, 03에 적은 방법으로 언제든 거부할 수 있고, 문의 주소로 이의를 보낼 수도 있습니다. 실시간 전송을 켠 경우에는 위 주소로 보낸 엽서에 관해 문의할 수 있고, 30일 안에 답합니다. 사이트는 대한민국에서 운영됩니다. GDPR 등이 적용되는 경우, 엽서를 서버에 저장하게 된다면 그 법적 근거는 ‘보내기’를 누를 때 주어지는 동의이고 목적은 다른 읽는 사람에게 전달하는 것 하나뿐입니다. 방문 통계는 이용자를 식별하는 데 쓰이지 않으며 03에 적은 방법으로 언제든 거부할 수 있습니다.</p>
 
       <h2><span class="n">08</span>방침 변경</h2>
       <p>방침이 바뀌면 위 시행일이 함께 바뀌고, 중요한 변경은 소개 페이지에 적습니다. 이 페이지는 항상 최신 판을 보여 줍니다.</p>
