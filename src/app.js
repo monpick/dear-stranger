@@ -121,6 +121,7 @@
     state = defaultState();
     state.lang = detectLang();
     save();
+    reseal();
     renderEverything();
   }
 
@@ -857,6 +858,84 @@
     }
   }
 
+  /* ---------------- the sealed envelope on the opening screen ---------------- */
+  var envelopeOpen = false;
+  var openerNow = null;
+
+  function seedById(id) {
+    return SEEDS.filter(function (c) { return c.id === id; })[0] || null;
+  }
+  // which letter is waiting tonight follows the date, like the sealed note
+  function pickOpener(iso) {
+    var list = DS.OPENERS || [];
+    if (!list.length) return null;
+    var day = isISODate(iso) ? iso : todayISO();
+    return list[noteHash(day) % list.length];
+  }
+
+  function renderOpening() {
+    var op = pickOpener();
+    var card = $("#openCard");
+    if (!op || !card) return;
+    var seed = seedById(op.id);
+    if (!seed) return;
+    openerNow = op;
+    var ko = state.lang === "ko";
+    var idx = SEEDS.map(function (c) { return c.id; }).indexOf(seed.id) + 1;
+    var city = seed.from.city;
+    var label = t("stamp." + seed.stamp + ".name");
+    setArt($("#openArt"), $("#openSource"), seed.art);
+    $("#openStamp").innerHTML = DS.stampSvg(seed.stamp, { label: label });
+    $("#openStampBack").innerHTML = DS.stampSvg(seed.stamp, { label: label });
+    $("#openPostmark").innerHTML = DS.postmarkSvg(op.short, city, { ink: "#f3c68f" });
+    $("#openPostmarkBack").innerHTML = DS.postmarkSvg(fmtDate(seed.date), city, { ink: "#f3c68f" });
+    $("#openCity").textContent = city;
+    $("#openTime").textContent = ko ? op.time.ko : op.time.en;
+    $("#openNo").textContent = ko ? String(idx) + "\uD638" : "No. " + String(idx).padStart(3, "0");
+    $("#openDate").textContent = fmtDate(seed.date);
+    $("#openTeaser").textContent = op.teaser[ko ? "ko" : "en"] || op.teaser.en;
+    $("#openMsg").textContent = seed.text[ko ? "ko" : "en"] || seed.text.en;
+    $("#openSign").textContent = "\u2014 " + (seed.from.name || t("common.anonymous")) + ", " + city;
+    $("#openTo").textContent = city + ", " + seed.from.country;
+    card.setAttribute("aria-label", t("open.cardLabel", { city: city }));
+  }
+
+  function reseal() {
+    envelopeOpen = false;
+    var root = $("#opening");
+    if (root) root.classList.remove("is-open");
+    var hit = $("#openSeal");
+    if (hit) { hit.setAttribute("aria-expanded", "false"); hit.removeAttribute("tabindex"); }
+    var card = $("#openCard");
+    if (card) {
+      card.setAttribute("aria-hidden", "true");
+      card.setAttribute("tabindex", "-1");
+      card.classList.remove("is-flipped");
+      card.setAttribute("aria-pressed", "false");
+    }
+  }
+
+  function openEnvelope() {
+    var root = $("#opening");
+    if (!root || envelopeOpen) return;
+    envelopeOpen = true;
+    root.classList.add("is-open");
+    var hit = $("#openSeal");
+    if (hit) { hit.setAttribute("aria-expanded", "true"); hit.setAttribute("tabindex", "-1"); }
+    var card = $("#openCard");
+    if (card) {
+      card.removeAttribute("aria-hidden");
+      card.setAttribute("tabindex", "0");
+      // once the letter is out, the keyboard lands on it instead of the vanished seal
+      setTimeout(function () {
+        try { card.focus({ preventScroll: true }); } catch (e) { try { card.focus(); } catch (e2) { /* ignore */ } }
+      }, 1150);
+    }
+    if (window.gtag && typeof window.gtag === "function") {
+      window.gtag("event", "seal_open", { screen: "home", city: openerNow ? openerNow.city : "" });
+    }
+  }
+
   /* ---------------- home ---------------- */
   function renderMailboxCounts() {
     MAILBOXES.forEach(function (m) {
@@ -870,6 +949,7 @@
   function renderEverything() {
     paintStamps();
     paintPostmarks();
+    renderOpening();
     renderWrite();
     if (currentCard) renderRead();
     renderPassport();
@@ -1355,8 +1435,9 @@
     initRead();
     paintStamps();
     paintPostmarks();
-    // hero
-    $("#heroCard").addEventListener("click", function () { flipCard("#heroCard"); });
+    // the opening envelope
+    if ($("#openSeal")) $("#openSeal").addEventListener("click", openEnvelope);
+    if ($("#openCard")) $("#openCard").addEventListener("click", function () { flipCard("#openCard"); });
     // tonight's sealed note
     $("#noteSeal").addEventListener("click", openTonight);
     $("#noteReply").addEventListener("click", carryQuestion);
@@ -1427,6 +1508,8 @@
     todayISO: todayISO,
     shiftISO: shiftISO,
     pickNote: pickNote,
+    pickOpener: pickOpener,
+    seedById: seedById,
     noteFor: noteFor,
     streakOf: streakOf,
     lastNights: lastNights,
@@ -1442,6 +1525,16 @@
     reset: resetAll,
     drawCard: drawCard,
     openNote: openTonight,
+    openEnvelope: openEnvelope,
+    isEnvelopeOpen: function () { return envelopeOpen; },
+    getOpening: function () {
+      return {
+        open: envelopeOpen,
+        city: openerNow ? openerNow.city : "",
+        time: $("#openTime") ? $("#openTime").textContent : "",
+        teaser: $("#openTeaser") ? $("#openTeaser").textContent : ""
+      };
+    },
     recordNight: recordNight,
     getCurrentCard: function () { return currentCard; },
     exportCard: saveCardImage,

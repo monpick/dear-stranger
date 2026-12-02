@@ -140,3 +140,44 @@ window.DS.SEEDS = [
     }
   }
 ];
+
+/* ---------------------------------------------------------------------------
+   The letter inside the sealed envelope on the opening screen.
+   Four strangers, four cities, each with the local time it was written.
+   Which one is waiting tonight follows the date, like the sealed note, so
+   the first screen changes from night to night without a server.
+   ------------------------------------------------------------------------- */
+window.DS.OPENERS = [
+  {
+    id: "s13", city: "Kyoto",
+    time: { en: "01:42 AM", ko: "새벽 1시 42분" }, short: "01:42",
+    teaser: {
+      en: "What's the weather like in your city right now?",
+      ko: "당신의 도시는 지금, 날씨가 어떤가요."
+    }
+  },
+  {
+    id: "s04", city: "Lisbon",
+    time: { en: "03:15 AM", ko: "새벽 3시 15분" }, short: "03:15",
+    teaser: {
+      en: "I search the address sometimes.",
+      ko: "가끔, 그 주소를 검색해요."
+    }
+  },
+  {
+    id: "s14", city: "Reykjavík",
+    time: { en: "12:26 AM", ko: "자정 12시 26분" }, short: "00:26",
+    teaser: {
+      en: "There is a light on the water that belongs to nobody.",
+      ko: "물 위에, 아무에게도 속하지 않은 불빛이 있어요."
+    }
+  },
+  {
+    id: "s07", city: "Cape Town",
+    time: { en: "02:07 AM", ko: "새벽 2시 7분" }, short: "02:07",
+    teaser: {
+      en: "The light still turns every eight seconds.",
+      ko: "등대 불빛은 8초마다 한 바퀴 돌아요."
+    }
+  }
+];

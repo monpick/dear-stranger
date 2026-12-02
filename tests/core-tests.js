@@ -201,6 +201,26 @@ window.DS_TEST = (async function () {
   eq("normalize dedupes nights and drops junk", withNights.nights, ["2026-11-30", "2026-12-01"]);
   ok("normalize keeps the seal history", withNights.notes["2026-12-01"] === true);
 
+  /* ---------- the letter in the opening envelope ---------- */
+  var OPENERS = DS.OPENERS || [];
+  ok("the opening has letters to draw from", OPENERS.length >= 3, OPENERS.length);
+  ok("every opening letter is a real card", OPENERS.every(function (o) {
+    return C.seedById(o.id) !== null;
+  }), OPENERS.map(function (o) { return o.id; }));
+  ok("every opening letter carries a city, a local time and a teaser", OPENERS.every(function (o) {
+    return o.city && o.time && o.time.en && o.time.ko && o.short && o.teaser && o.teaser.en && o.teaser.ko;
+  }));
+  ok("the opening teaser fits on a postcard", OPENERS.every(function (o) {
+    return o.teaser.ko.length <= 60 && o.teaser.en.length <= 90;
+  }));
+  var opA = C.pickOpener("2026-12-02");
+  var opB = C.pickOpener("2026-12-02");
+  eq("the same night opens the same letter", opA.city, opB.city);
+  var seenCities = {};
+  for (var od = 0; od < 12; od++) seenCities[C.pickOpener(C.shiftISO("2026-12-01", od)).city] = 1;
+  ok("twelve nights cover every city", Object.keys(seenCities).length === OPENERS.length, Object.keys(seenCities));
+  eq("pickOpener falls back to tonight", C.pickOpener(null).id, C.pickOpener(C.todayISO()).id);
+
   /* ---------- the page carries the nightly room ---------- */
   ok("the sealed note is on the home page", !!document.querySelector("#tonight #noteSeal"));
   ok("the moon log is on the home page", !!document.querySelector("#moonLog #moonPhase"));

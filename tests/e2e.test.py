@@ -109,11 +109,10 @@ def audit(page, tag):
 
 
 def full_shot(page, path, width):
+    """The whole document at the real viewport height (100svh stays honest)."""
     height = page.evaluate("Math.max(document.body.scrollHeight, document.documentElement.scrollHeight)")
-    page.set_viewport_size({"width": width, "height": min(height + 8, 12000)})
-    page.wait_for_timeout(500)
-    page.screenshot(path=path, full_page=False)
-    page.set_viewport_size({"width": width, "height": 900})
+    page.wait_for_timeout(400)
+    page.screenshot(path=path, full_page=True)
     return height
 
 
@@ -216,8 +215,14 @@ def main():
             ctx, page = new_page(browser, 1440, 980)
             goto(page, base, "/index.html?lang=en")
             check("home: title is set", "Dear Stranger" in page.title(), page.title())
-            check("home: hero headline visible", page.is_visible("#view-home h1"))
-            check("home: sample postcard present", page.is_visible("#heroCard"))
+            check("home: the opening line is the first thing you read",
+                  page.is_visible(".opening-line") and len(page.inner_text(".opening-line")) > 12)
+            check("home: a sealed envelope waits in the middle", page.is_visible("#openSeal"))
+            check("home: the envelope is the only thing asked of you",
+                  page.is_hidden("#openActions") and page.locator("#heroCard").count() == 0)
+            check("home: the letter stays shut until the seal breaks",
+                  page.get_attribute("#openCard", "aria-hidden") == "true"
+                  and page.get_attribute("#openCard", "tabindex") == "-1")
             check("home: four postboxes", page.locator("#mailboxGrid .mailbox").count() == 4)
             check("home: fourteen stamps in the picker", page.locator("#stampPicker .stamp-opt").count() == 14)
             audit(page, "home 1440")
@@ -225,8 +230,10 @@ def main():
             # the night itself: bundled fonts, the sealed note, the moon log
             check("fonts: Gowun Batang is ready", page.evaluate("document.fonts.check('16px \"Gowun Batang\"')"))
             check("fonts: Cormorant Garamond is ready", page.evaluate("document.fonts.check('300 16px \"Cormorant Garamond\"')"))
-            check("fonts: headings use the display face",
-                  "Cormorant" in page.evaluate("getComputedStyle(document.querySelector('#view-home h1')).fontFamily"))
+            check("fonts: the opening line uses the display face",
+                  "Cormorant" in page.evaluate("getComputedStyle(document.querySelector('.opening-line')).fontFamily"))
+            check("fonts: the envelope's address note uses the postal label",
+                  "Jakarta" in page.evaluate("getComputedStyle(document.querySelector('.env-note')).fontFamily"))
             check("fonts: body uses the korean serif",
                   "Gowun" in page.evaluate("getComputedStyle(document.body).fontFamily"))
             check("night: the page is painted with the night gradients",
@@ -239,13 +246,40 @@ def main():
             check("moon: nothing lit before the first night", page.locator("#moonNights .moon-dot.on").count() == 0)
             check("moon: the disc is drawn", page.locator("#moonPhase svg").count() == 1)
 
-            page.click("#heroCard")
-            page.wait_for_timeout(150)
-            check("hero: card flips to the back", "is-flipped" in page.get_attribute("#heroCard", "class"))
-            check("hero: flip sets aria-pressed", page.get_attribute("#heroCard", "aria-pressed") == "true")
-            page.click("#heroCard")
-            page.wait_for_timeout(150)
-            check("hero: card flips back", "is-flipped" not in page.get_attribute("#heroCard", "class"))
+            page.click("#openSeal")
+            page.wait_for_timeout(1700)
+            check("opening: the seal breaks open", "is-open" in (page.get_attribute("#opening", "class") or ""))
+            check("opening: a postcard rose out of the envelope", page.is_visible("#openCard"))
+            check("opening: the card is stamped", page.locator("#openStamp svg").count() == 1)
+            check("opening: the card is postmarked with its city",
+                  page.locator("#openPostmark svg").count() == 1 and len(page.inner_text("#openCity")) > 2,
+                  page.inner_text("#openCity"))
+            check("opening: the hour is the stranger's own", ":" in page.inner_text("#openTime"),
+                  page.inner_text("#openTime"))
+            check("opening: a first line is left readable on the card", len(page.inner_text("#openTeaser")) > 12)
+            check("opening: the two ways forward appear",
+                  page.is_visible("#openWrite") and page.is_visible("#openRead"))
+            check("opening: the card is now part of the tab order",
+                  page.get_attribute("#openCard", "tabindex") == "0"
+                  and page.get_attribute("#openCard", "aria-hidden") is None)
+            check("opening: the hit button reports the new state",
+                  page.get_attribute("#openSeal", "aria-expanded") == "true")
+            page.click("#openCard")
+            page.wait_for_timeout(320)
+            check("opening: the card turns over", "is-flipped" in page.get_attribute("#openCard", "class"))
+            check("opening: the letter is on the back", len(page.inner_text("#openMsg")) > 40)
+            check("opening: the back is signed by a stranger",
+                  len(page.inner_text("#openSign")) > 4 and len(page.inner_text("#openTo")) > 4)
+            page.click("#openCard")
+            page.wait_for_timeout(280)
+            page.click("#openWrite")
+            page.wait_for_timeout(400)
+            check("opening: writing from the envelope opens the form",
+                  page.is_visible("#view-write") and page.is_visible("#writeForm"))
+
+            goto(page, base, "/index.html?lang=en")
+            check("opening: the envelope is sealed again on a fresh landing",
+                  page.is_hidden("#openActions") and page.get_attribute("#openCard", "aria-hidden") == "true")
 
             page.click(".mailbox[data-mailbox='night']")
             page.wait_for_timeout(700)
@@ -263,7 +297,9 @@ def main():
             page.wait_for_timeout(350)
             check("language: html lang becomes ko", page.get_attribute("html", "lang") == "ko")
             check("language: nav is Korean", page.inner_text("#mainNav a[data-nav='passport']") == "우표 수첩")
-            check("language: hero is Korean", "낯선" in page.inner_text("#view-home h1"))
+            check("language: the opening line is Korean", "어딘가에서" in page.inner_text(".opening-line"),
+                  page.inner_text(".opening-line"))
+            check("language: the seal hint is Korean", "봉인" in page.inner_text(".opening-hint--sealed"))
             check("language: document title follows", "익명 엽서 교환" in page.title(), page.title())
             page.click('[data-lang="en"]')
             page.wait_for_timeout(350)
@@ -505,19 +541,58 @@ def main():
             check("stamps: both sends stored", len(st["sent"]) == 2)
 
             # ---------------------------------------------------------------
-            # 8. previews
+            # 8. the opening screen, captured as the design proof
             # ---------------------------------------------------------------
-            reset_app(page)
+            ctx.close()
+
+            def shot_opening(locale, lang, w, h, closed_name, opened_name=None):
+                c, pg = new_page(browser, w, h, locale=locale)
+                goto(pg, base, f"/index.html?lang={lang}")
+                check(f"opening {lang} {w}: the page opens at the top", pg.evaluate("window.scrollY") == 0)
+                check(f"opening {lang} {w}: no scrollbar before the seal breaks",
+                      pg.evaluate(OVERFLOW_JS) <= 0)
+                pg.screenshot(path=os.path.join(ROOT, closed_name))
+                check(f"opening {lang} {w}: the envelope is sealed in the capture",
+                      pg.is_visible("#openSeal") and pg.is_hidden("#openActions"))
+                if opened_name:
+                    pg.click("#openSeal")
+                    pg.wait_for_timeout(1800)
+                    pg.screenshot(path=os.path.join(ROOT, opened_name))
+                    check(f"opening {lang} {w}: the letter is out in the capture",
+                          pg.is_visible("#openCard") and pg.is_visible("#openWrite"))
+                box = pg.locator("#envelope").bounding_box() if w < 500 else None
+                c.close()
+                return box
+
+            # Korean is the language the design is reviewed in; English is what
+            # most of the world meets, so both are kept as proofs.
+            shot_opening("ko-KR", "ko", 1440, 900, "preview-opening-closed.png", "preview-opening-opened.png")
+            shot_opening("en-US", "en", 1440, 900, "preview-opening-closed-en.png", "preview-opening-opened-en.png")
+            mbox = shot_opening("ko-KR", "ko", 390, 844, "preview-opening-mobile.png", "preview-opening-mobile-open.png")
+            check("opening mobile: the envelope sits inside the first screen",
+                  mbox and mbox["y"] + mbox["height"] <= 844, mbox)
+
+            for name, size in (("preview-opening-closed.png", (1440, 900)),
+                               ("preview-opening-opened.png", (1440, 900)),
+                               ("preview-opening-mobile.png", (390, 844))):
+                shot_size, shot_extrema = png_size(os.path.join(ROOT, name))
+                check(f"shot: {name} is {size[0]} x {size[1]}", shot_size == size, shot_size)
+                check(f"shot: {name} is not blank", any(lo != hi for lo, hi in shot_extrema))
+
+            # ---------------------------------------------------------------
+            # 8b. full-page previews (the real viewport height, scrolled)
+            # ---------------------------------------------------------------
+            ctx, page = new_page(browser, 1440, 900, locale="en-US")
             goto(page, base, "/index.html?lang=en")
             height = full_shot(page, os.path.join(ROOT, "preview-desktop.png"), 1440)
-            check("preview: desktop capture is tall", height > 1800, height)
-
+            check("preview: desktop capture is tall", height > 2600, height)
             ctx.close()
+
             ctx, mob = new_page(browser, 390, 844, locale="ko-KR")
             goto(mob, base, "/index.html")
             check("detection: Korean browser gets Korean", mob.get_attribute("html", "lang") == "ko")
             mheight = full_shot(mob, os.path.join(ROOT, "preview-mobile.png"), 390)
-            check("preview: mobile capture is tall", mheight > 2400, mheight)
+            check("preview: mobile capture is tall", mheight > 3000, mheight)
             ctx.close()
 
             # ---------------------------------------------------------------

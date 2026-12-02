@@ -62,118 +62,140 @@
 
   <!-- ================= HOME ================= -->
   <section class="view" id="view-home" data-view="home">
-    <div class="wrap hero">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="kicker" data-i18n="hero.kicker">An anonymous postcard exchange</p>
-          <h1 data-i18n-html="hero.title">Some words only reach a <em>stranger</em>.</h1>
-          <p class="lede" data-i18n="hero.lede">Write what you couldn't say out loud. Send it to someone you'll never meet. Read one back — and answer exactly once.</p>
-          <div class="hero-cta">
-            <a class="btn" href="#/write"><svg aria-hidden="true"><use href="#i-pen"/></svg><span data-i18n="hero.ctaWrite">Write a postcard</span></a>
-            <a class="btn btn-ghost" href="#/read"><svg aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="hero.ctaRead">Read a stranger's</span></a>
-          </div>
-          <div class="hero-meta">
-            <span><i></i><span data-i18n="hero.meta1">4 postboxes</span></span>
-            <span><i></i><span data-i18n="hero.meta2">14 stamps</span></span>
-            <span><i></i><span data-i18n="hero.meta3">EN · KO · JA · ES</span></span>
-            <span><i></i><span data-i18n="hero.meta4">No chat. No photos.</span></span>
-          </div>
-        </div>
-        <div class="hero-card">
-          <span class="hero-badge" data-i18n="hero.badge">Since 2026</span>
-          <div class="hero-deck">
-            <span class="hero-orbit" aria-hidden="true">
-              <span class="hero-orbit-ring"></span>
-              <span class="hero-orbit-ring hero-orbit-ring--b"></span>
-              <span class="hero-orbit-moon"></span>
-            </span>
-            <span class="hero-ghost hero-ghost--far" aria-hidden="true">
-              <picture>
-                <source srcset="assets/cards/lighthouse.webp" type="image/webp">
-                <img src="assets/cards/lighthouse.png" alt="" width="1080" height="1440">
-              </picture>
-              <span class="pc-frame"></span>
-            </span>
-            <span class="hero-ghost hero-ghost--near" aria-hidden="true">
-              <picture>
-                <source srcset="assets/cards/rain-window.webp" type="image/webp">
-                <img src="assets/cards/rain-window.png" alt="" width="1080" height="1440">
-              </picture>
-              <span class="pc-frame"></span>
-            </span>
-            <button class="postcard" id="heroCard" type="button" aria-pressed="false" aria-label="Sample postcard. Turn it over.">
-              <span class="postcard-inner">
-                <span class="pc-face pc-front">
-                  <picture>
-                    <source srcset="assets/cards/letters-over-water.webp" type="image/webp">
-                    <img src="assets/cards/letters-over-water.png" alt="" width="1080" height="1440">
-                  </picture>
-                  <span class="pc-frame"></span>
-                  <span class="pc-caption">
-                    <span class="pc-name"><span data-i18n="hero.card.title">Letters Over Water</span> <em>· Dear Stranger</em></span>
-                    <span class="pc-no" data-i18n="hero.card.no">No. 014</span>
+
+    <!-- ---------- the opening: a sealed envelope in the night ---------- -->
+    <div class="opening" id="opening">
+      <div class="wrap opening-in">
+        <p class="opening-line" data-i18n="open.line">Someone out there is still awake.</p>
+
+        <div class="opening-stage">
+          <div class="env-scene">
+            <span class="env-halo" aria-hidden="true"></span>
+            <span class="env-dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+
+            <div class="env" id="envelope">
+              <span class="env-lift">
+                <span class="env-back" aria-hidden="true"></span>
+                <span class="env-inside" aria-hidden="true"></span>
+
+                <button class="postcard open-card" id="openCard" type="button" aria-pressed="false" tabindex="-1" aria-hidden="true" aria-label="A postcard from somewhere. Turn it over to read the other side.">
+                  <span class="postcard-inner">
+                    <span class="pc-face pc-front">
+                      <picture>
+                        <source srcset="assets/cards/lighthouse.webp" type="image/webp" id="openSource">
+                        <img src="assets/cards/lighthouse.png" alt="" width="1080" height="1440" id="openArt">
+                      </picture>
+                      <span class="pc-frame"></span>
+                      <span class="pc-stamp" id="openStamp"></span>
+                      <span class="pc-postmark" id="openPostmark"></span>
+                      <span class="open-teaser" id="openTeaser"></span>
+                      <span class="pc-caption">
+                        <span class="pc-name"><span id="openCity">Reykjavík</span><em>·</em><span id="openTime">12:26 AM</span></span>
+                        <span class="pc-no" id="openNo">No. 014</span>
+                      </span>
+                    </span>
+                    <span class="pc-face pc-back">
+                      <span class="pc-back-head"><span class="pc-title" data-i18n="common.postcard">POST CARD</span><span class="mono" id="openDate">2026</span></span>
+                      <span class="pc-stamp" id="openStampBack"></span>
+                      <span class="pc-postmark" id="openPostmarkBack"></span>
+                      <span class="pc-msg"><span class="pc-lines" id="openMsg"></span><span class="pc-sign" id="openSign"></span></span>
+                      <span class="pc-address"><span data-i18n="common.toStranger">TO: a stranger, somewhere</span><b id="openTo">Somewhere</b><span class="addr-line"></span><span class="addr-line"></span></span>
+                    </span>
                   </span>
+                </button>
+
+                <span class="env-pocket" aria-hidden="true">
+                  <span class="env-note" data-i18n="open.address">for whoever is still awake</span>
                 </span>
-                <span class="pc-face pc-back">
-                  <span class="pc-back-head"><span class="pc-title" data-i18n="common.postcard">POST CARD</span><span class="mono" data-today>2026</span></span>
-                  <span class="pc-stamp" data-stamp="cat"></span>
-                  <span class="pc-postmark" data-postmark data-city="Somewhere"></span>
-                  <span class="pc-msg"><span class="pc-lines" data-i18n="hero.card.msg"></span><span class="pc-sign" data-i18n="hero.card.sign"></span></span>
-                  <span class="pc-address"><span data-i18n="common.toStranger">TO: a stranger, somewhere</span><b>Somewhere after midnight</b><span class="addr-line"></span><span class="addr-line"></span></span>
+                <span class="env-crease env-crease--l" aria-hidden="true"></span>
+                <span class="env-crease env-crease--r" aria-hidden="true"></span>
+                <span class="env-mouth" aria-hidden="true"><svg viewBox="0 0 100 61.5" preserveAspectRatio="none"><path class="env-mouth-shadow" d="M0 .5 50 34.2 100 .5"/><path class="env-mouth-line" d="M0 .5 50 34.2 100 .5"/></svg></span>
+                <span class="env-flap" aria-hidden="true"></span>
+                <span class="env-wax" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><use href="#i-wax"/></svg>
                 </span>
               </span>
-            </button>
-            <span class="hero-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <button class="env-hit" id="openSeal" type="button" aria-expanded="false" aria-controls="openCard" data-i18n-aria="open.sealAria"></button>
+            </div>
           </div>
-          <span class="hero-caption"><svg aria-hidden="true"><use href="#i-flip"/></svg><span data-i18n="hero.caption">Tap the card to turn it over</span></span>
+
+          <p class="opening-hint opening-hint--sealed" data-i18n="open.sub">Break the seal to read what they left</p>
+          <p class="opening-hint opening-hint--open" data-i18n="open.flipHint">Tap the postcard to read the other side</p>
+
+          <div class="open-actions" id="openActions">
+            <a class="btn btn-lg" id="openWrite" href="#/write"><svg aria-hidden="true"><use href="#i-pen"/></svg><span data-i18n="open.writeCta">Write one and send it into the night</span></a>
+            <a class="btn btn-ghost btn-lg" id="openRead" href="#/read"><svg aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="open.readCta">Open another postcard</span></a>
+          </div>
         </div>
       </div>
     </div>
 
-    <section class="tonight" id="tonight" aria-labelledby="noteTitle">
+    <!-- ---------- the two nightly things that stay ---------- -->
+    <div class="night-cards">
       <div class="wrap">
-        <div class="tonight-grid">
-          <div class="tonight-copy">
+        <div class="night-grid">
+
+          <article class="night-card" id="tonight" aria-labelledby="noteTitle">
             <p class="kicker" data-i18n="note.kicker">Tonight's sealed note</p>
-            <h2 id="noteTitle" data-i18n="note.title">A sentence left for whoever is still awake.</h2>
-            <p class="tonight-desc" data-i18n="note.desc">One line and one question, different every night. It stays sealed until you press it.</p>
+            <h2 id="noteTitle" data-i18n="note.title">A line left for whoever is still awake.</h2>
+            <p class="nc-desc" data-i18n="note.desc">One sentence and one question, different every night. It stays sealed until you press the envelope, and re-seals itself at midnight.</p>
             <p class="tonight-meta">
               <span id="noteDate"></span>
               <span class="sep" aria-hidden="true">·</span>
               <span id="noteSealNo"></span>
             </p>
-          </div>
 
-          <div class="tonight-stage">
-            <button class="seal" id="noteSeal" type="button" aria-expanded="false" aria-controls="noteOpen">
-              <span class="seal-env" aria-hidden="true">
-                <span class="seal-paper"></span>
-                <span class="seal-wax"><svg viewBox="0 0 24 24"><use href="#i-wax"/></svg></span>
-                <span class="seal-glint"></span>
-              </span>
-              <span class="seal-cap">
-                <span class="seal-title" data-i18n="note.sealedLabel">Break the seal</span>
-                <span class="seal-hint" data-i18n="note.sealedHint">Tap the envelope</span>
-              </span>
-            </button>
+            <div class="tonight-stage">
+              <button class="seal" id="noteSeal" type="button" aria-expanded="false" aria-controls="noteOpen">
+                <span class="seal-env" aria-hidden="true">
+                  <span class="seal-paper"></span>
+                  <span class="seal-wax"><svg viewBox="0 0 24 24"><use href="#i-wax"/></svg></span>
+                  <span class="seal-glint"></span>
+                </span>
+                <span class="seal-cap">
+                  <span class="seal-title" data-i18n="note.sealedLabel">Break the seal</span>
+                  <span class="seal-hint" data-i18n="note.sealedHint">Tap the envelope</span>
+                </span>
+              </button>
 
-            <article class="noteopen" id="noteOpen" hidden>
-              <p class="noteopen-label"><svg aria-hidden="true"><use href="#i-star4"/></svg><span data-i18n="note.label">A line for tonight</span></p>
-              <blockquote class="noteopen-line" id="noteLine"></blockquote>
-              <div class="noteopen-q">
-                <span class="noteopen-q-label" data-i18n="note.questionLabel">Tonight's question</span>
-                <p id="noteQuestion"></p>
+              <article class="noteopen" id="noteOpen" hidden>
+                <p class="noteopen-label"><svg aria-hidden="true"><use href="#i-star4"/></svg><span data-i18n="note.label">A line for tonight</span></p>
+                <blockquote class="noteopen-line" id="noteLine"></blockquote>
+                <div class="noteopen-q">
+                  <span class="noteopen-q-label" data-i18n="note.questionLabel">Tonight's question</span>
+                  <p id="noteQuestion"></p>
+                </div>
+                <div class="noteopen-actions">
+                  <a class="btn btn-sm" href="#/write" id="noteReply"><svg aria-hidden="true"><use href="#i-pen"/></svg><span data-i18n="note.replyCta">Answer this line</span></a>
+                  <a class="btn btn-ghost btn-sm" href="#/read" data-i18n="note.readCta">Read a stranger's card</a>
+                </div>
+                <p class="noteopen-foot" data-i18n="note.reseals">This seal re-seals itself at midnight.</p>
+              </article>
+            </div>
+          </article>
+
+          <article class="night-card moon-card" id="moonLog" aria-labelledby="moonTitle">
+            <p class="kicker" data-i18n="moon.kicker">Nightly moon log</p>
+            <h2 id="moonTitle" data-i18n="moon.title">The moon fills one night at a time.</h2>
+            <div class="moonlog-grid">
+              <div class="moonlog-moon">
+                <div class="moon-disc" id="moonPhase" aria-hidden="true"></div>
+                <p class="moon-count" id="moonTotal"></p>
               </div>
-              <div class="noteopen-actions">
-                <a class="btn btn-sm" href="#/write" id="noteReply"><svg aria-hidden="true"><use href="#i-pen"/></svg><span data-i18n="note.replyCta">Answer this line</span></a>
-                <a class="btn btn-ghost btn-sm" href="#/read" data-i18n="note.readCta">Read a stranger's card</a>
+              <div class="moonlog-copy">
+                <p class="moon-message" id="moonMessage"></p>
+                <div class="moon-nights" id="moonNights" role="list" data-i18n-aria="moon.nightsAria"></div>
+                <div class="moon-foot">
+                  <span class="moon-streak" id="moonStreak"></span>
+                  <a class="link" href="#/read" data-i18n="moon.cta">Read a card tonight</a>
+                </div>
               </div>
-              <p class="noteopen-foot" data-i18n="note.reseals">This seal re-seals itself at midnight.</p>
-            </article>
-          </div>
+            </div>
+          </article>
+
         </div>
       </div>
-    </section>
+    </div>
 
     <div class="wrap section">
       <div class="section-head">
@@ -214,27 +236,6 @@
         </button>
       </div>
     </div>
-
-    <section class="moonlog" id="moonLog" aria-labelledby="moonTitle">
-      <div class="wrap">
-        <div class="moonlog-grid">
-          <div class="moonlog-moon">
-            <div class="moon-disc" id="moonPhase" aria-hidden="true"></div>
-            <p class="moon-count" id="moonTotal"></p>
-          </div>
-          <div class="moonlog-copy">
-            <p class="kicker" data-i18n="moon.kicker">Nightly moon log</p>
-            <h2 id="moonTitle" data-i18n="moon.title">The moon fills one night at a time.</h2>
-            <p class="moon-message" id="moonMessage"></p>
-            <div class="moon-nights" id="moonNights" role="list" data-i18n-aria="moon.nightsAria"></div>
-            <div class="moon-foot">
-              <span class="moon-streak" id="moonStreak"></span>
-              <a class="link" href="#/read" data-i18n="moon.cta">Read a card tonight</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <div class="quote-band">
       <div class="wrap quote-inner">
