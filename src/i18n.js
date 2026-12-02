@@ -23,11 +23,12 @@ window.DS.I18N = {
     "nav.label": "Main",
     "lang.label": "Language",
 
-    "meta.home.title": "Dear Stranger — an anonymous postcard exchange",
+    "meta.home.title": "Dear Stranger — anonymous postcard & unsent letter exchange",
     "meta.write.title": "Write a postcard · Dear Stranger",
     "meta.read.title": "Read a postcard · Dear Stranger",
     "meta.passport.title": "Stamp passport · Dear Stranger",
     "meta.about.title": "About · Dear Stranger",
+    "meta.description": "Write an anonymous postcard to someone you'll never meet — an unsent letter for whoever is still awake. Read one back, reply once. No chat, no photos.",
 
     "open.line": "Someone out there is still awake.",
     "open.sub": "Break the seal to read what they left",
@@ -285,11 +286,12 @@ window.DS.I18N = {
     "nav.label": "주요 메뉴",
     "lang.label": "언어",
 
-    "meta.home.title": "Dear Stranger — 익명 엽서 교환",
+    "meta.home.title": "Dear Stranger — 익명 엽서·비밀 편지 교환",
     "meta.write.title": "엽서 쓰기 · Dear Stranger",
     "meta.read.title": "엽서 읽기 · Dear Stranger",
     "meta.passport.title": "우표 수첩 · Dear Stranger",
     "meta.about.title": "소개 · Dear Stranger",
+    "meta.description": "이름도 사진도 없이 익명 엽서 한 장을 낯선 사람에게. 자정에 잠들지 못한 누군가의 비밀 편지를 읽고 딱 한 번만 답할 수 있습니다.",
 
     "open.line": "지금 이 시간, 어딘가에서 도착한 편지가 있어요.",
     "open.sub": "눌러서 봉인을 풀어 보세요",

@@ -12,6 +12,7 @@
   var I18N = DS.I18N;
   var KEY = "dearstranger:v1";
   var KEY_BACKUP = "dearstranger:v1:backup";
+  var SITE_URL = "https://monpick.github.io/dear-stranger/";
   var MAILBOXES = ["unsaid", "night", "future", "faraway"];
   var ARTS = ["letters-over-water", "rain-window", "dawn-field", "lighthouse"];
   var STATE_VERSION = 1;
@@ -209,7 +210,38 @@
       if (lbl) lbl.textContent = artName(a);
     });
     document.title = t("meta." + (currentView || "home") + ".title");
+    syncMeta();
     renderEverything();
+  }
+
+  /* The head is written in English for crawlers that do not run scripts.
+     When the page is read in Korean, the description, the share cards and the
+     canonical link are brought over with it. The canonical only becomes the
+     Korean variant when the URL itself asks for it (?lang=ko), so the plain
+     URL stays the one search engines treat as primary. */
+  function urlLang() {
+    try { return new URLSearchParams(location.search).get("lang"); } catch (e) { return null; }
+  }
+  function syncMeta() {
+    var head = document.head;
+    if (!head) return;
+    var desc = t("meta.description");
+    var shareTitle = t("meta.home.title");
+    var koreanUrl = urlLang() === "ko";
+    var shareUrl = koreanUrl ? SITE_URL + "?lang=ko" : SITE_URL;
+    function set(sel, val) {
+      var el = head.querySelector(sel);
+      if (el) el.setAttribute("content", val);
+    }
+    set('meta[name="description"]', desc);
+    set('meta[property="og:title"]', shareTitle);
+    set('meta[property="og:description"]', desc);
+    set('meta[property="og:url"]', shareUrl);
+    set('meta[property="og:locale"]', state.lang === "ko" ? "ko_KR" : "en_US");
+    set('meta[name="twitter:title"]', shareTitle);
+    set('meta[name="twitter:description"]', desc);
+    var canonical = head.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute("href", shareUrl);
   }
 
   /* ---------------- artwork / stamps painting ---------------- */

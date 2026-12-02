@@ -215,6 +215,32 @@ def main():
             ctx, page = new_page(browser, 1440, 980)
             goto(page, base, "/index.html?lang=en")
             check("home: title is set", "Dear Stranger" in page.title(), page.title())
+            desc = page.get_attribute('meta[name="description"]', "content") or ""
+            check("home: the title names the postcard and the unsent letter",
+                  "anonymous postcard" in page.title() and "unsent letter" in page.title(), page.title())
+            check("home: the description carries the anonymous postcard and the one reply",
+                  "anonymous postcard" in desc and "reply once" in desc, desc)
+            check("home: the description fits a search snippet", len(desc) <= 160, len(desc))
+            check("seo: x-default, korean and english alternates are declared",
+                  [page.get_attribute(f'link[rel="alternate"][hreflang="{h}"]', "href")
+                   for h in ("en", "ko", "x-default")] ==
+                  ["https://monpick.github.io/dear-stranger/",
+                   "https://monpick.github.io/dear-stranger/?lang=ko",
+                   "https://monpick.github.io/dear-stranger/"],
+                  [page.get_attribute(f'link[rel="alternate"][hreflang="{h}"]', "href")
+                   for h in ("en", "ko", "x-default")])
+            check("seo: the english page keeps the plain canonical",
+                  page.get_attribute('link[rel="canonical"]', "href") == "https://monpick.github.io/dear-stranger/",
+                  page.get_attribute('link[rel="canonical"]', "href"))
+            ld = page.evaluate("""() => {
+              const el = document.querySelector('script[type="application/ld+json"]');
+              try { return el ? JSON.parse(el.textContent) : null; } catch (e) { return { error: e.message }; }
+            }""")
+            check("seo: the WebSite structured data names the site and its korean name",
+                  isinstance(ld, dict) and ld.get("@context") == "https://schema.org"
+                  and ld.get("@type") == "WebSite" and ld.get("name") == "Dear Stranger"
+                  and ld.get("alternateName") == "Dear Stranger 익명 엽서"
+                  and ld.get("url") == "https://monpick.github.io/dear-stranger/", ld)
             check("home: the opening line is the first thing you read",
                   page.is_visible(".opening-line") and len(page.inner_text(".opening-line")) > 12)
             check("home: a sealed envelope waits in the middle", page.is_visible("#openSeal"))
@@ -300,7 +326,26 @@ def main():
             check("language: the opening line is Korean", "어딘가에서" in page.inner_text(".opening-line"),
                   page.inner_text(".opening-line"))
             check("language: the seal hint is Korean", "봉인" in page.inner_text(".opening-hint--sealed"))
-            check("language: document title follows", "익명 엽서 교환" in page.title(), page.title())
+            check("language: document title follows", "익명 엽서·비밀 편지 교환" in page.title(), page.title())
+            ko_desc = page.get_attribute('meta[name="description"]', "content") or ""
+            check("language: the description follows the language",
+                  "익명 엽서" in ko_desc and "낯선 사람" in ko_desc, ko_desc)
+            check("language: the share card follows the language",
+                  "익명 엽서·비밀 편지 교환" in (page.get_attribute('meta[property="og:title"]', "content") or "")
+                  and "익명 엽서" in (page.get_attribute('meta[property="og:description"]', "content") or ""),
+                  page.get_attribute('meta[property="og:title"]', "content"))
+            goto(page, base, "/index.html?lang=ko")
+            page.wait_for_timeout(300)
+            check("seo: ?lang=ko is its own canonical",
+                  page.get_attribute('link[rel="canonical"]', "href")
+                  == "https://monpick.github.io/dear-stranger/?lang=ko",
+                  page.get_attribute('link[rel="canonical"]', "href"))
+            check("seo: ?lang=ko carries the korean title",
+                  page.title() == "Dear Stranger — 익명 엽서·비밀 편지 교환", page.title())
+            page.click('[data-lang="en"]')
+            page.wait_for_timeout(350)
+            check("seo: switching back restores the english description",
+                  "anonymous postcard" in (page.get_attribute('meta[name="description"]', "content") or ""))
             page.click('[data-lang="en"]')
             page.wait_for_timeout(350)
             check("language: switches back to English", page.get_attribute("html", "lang") == "en")
